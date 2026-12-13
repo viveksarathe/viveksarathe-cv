@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vivek Sarathe | Full Stack Developer</title>
+  <meta name="description" content="Résumé of Vivek Sarathe, full stack developer. Projects in e-commerce, booking systems, and AI orchestration.">
+  <link rel="canonical" href="https://viveksarathe.cv/">
+  <meta property="og:title" content="Vivek Sarathe | Full Stack Developer">
+  <meta property="og:description" content="Selected projects, technical skills, and education.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://viveksarathe.cv/">
+  <meta name="theme-color" content="#f3f5f3">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172723;
+      --muted: #455750;
+      --accent: #205b54;
+      --line: #cbd8d1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f5f3;
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    main {
+      max-width: 54rem;
+      margin: 2rem auto;
+      padding: clamp(1.25rem, 5vw, 3.4rem);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+    }
+    header { text-align: center; margin-bottom: 2rem; }
+    h1 { font: 700 clamp(2.3rem, 7vw, 3.65rem)/1.05 Georgia, serif; margin: 0; }
+    .role { color: var(--accent); font-weight: 700; margin: .5rem 0 .8rem; }
+    .contact, .links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+    .contact { justify-content: center; color: var(--muted); font-size: .94rem; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: .2rem; }
+    h2 {
+      font-size: .83rem;
+      color: var(--accent);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: .42rem;
+      margin: 1.5rem 0 .65rem;
+    }
+    article + article { margin-top: 1rem; }
+    .project-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .15rem .9rem; }
+    h3 { font-size: 1.08rem; margin: 0; }
+    .links { font-size: .88rem; }
+    .stack { font-size: .92rem; color: var(--muted); margin: .12rem 0; }
+    ul { padding-left: 1.15rem; margin: .3rem 0 0; }
+    li + li { margin-top: .18rem; }
+    section > p { margin: .25rem 0; }
+    @media (max-width: 56rem) { main { margin: 1rem; } }
+    @media (max-width: 32rem) {
+      body { background: white; }
+      main { border: 0; margin: 0; }
+      header { margin-bottom: 1.4rem; }
+      .project-heading { display: block; }
+    }
+    @page { size: A4; margin: 12mm 14mm; }
+    @media print {
+      body { background: white; font-size: 10pt; line-height: 1.32; }
+      main { max-width: none; margin: 0; padding: 0; border: 0; }
+      header { margin-bottom: .65rem; }
+      h1 { font-size: 29pt; }
+      h2 { margin-top: .75rem; margin-bottom: .35rem; }
+      h3 { font-size: 10.8pt; }
+      .role { margin: .2rem 0; }
+      .contact, .stack, .links { font-size: 9pt; }
+      article { break-inside: avoid; }
+      article + article { margin-top: .5rem; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Vivek Sarathe</h1>
+      <p class="role">Full Stack Developer</p>
+      <div class="contact">
+        <span>Bengaluru, India</span>
+        <a href="mailto:senv9098@gmail.com">senv9098@gmail.com</a>
+        <a href="https://github.com/viveksarathe">GitHub</a>
+        <a href="https://www.linkedin.com/in/viveksarathe/">LinkedIn</a>
+        <a href="https://viveksarathe.tech/">Portfolio</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Selected Projects</h2>
+      <article>
+        <div class="project-heading">
+          <h3>Sahuji Papad | E-commerce storefront</h3>
+          <div class="links">
+            <a href="https://github.com/viveksarathe/sahujipapad" aria-label="Sahuji Papad on GitHub">GitHub</a>
+            <a href="https://sahujipapad.com/">Live storefront</a>
+            <a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment PR</a>
+          </div>
+        </div>
+        <p class="stack">React, Node.js, Express, MongoDB, Razorpay, Cloudinary</p>
+        <ul>
+          <li>Built and deployed a storefront as the sole developer for a family food business, covering the product catalog, cart, checkout, order tracking, and a role-protected admin dashboard.</li>
+          <li>Verified payment capture, amount, and currency against the server-stored Razorpay order. Added signed webhooks to confirm payments even if customers close checkout.</li>
+          <li>Used a MongoDB transaction to update the order, stock, and cart together and prevent repeat confirmations from decrementing inventory twice.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="project-heading">
+          <h3>Trekking Management Application | IIT Madras</h3>
+        </div>
+        <p class="stack">Vue.js, Python, Flask, SQLAlchemy, SQLite, Redis, Celery</p>
+        <ul>
+          <li>Built a Vue interface and Flask JSON APIs for trek reservations, staff assignments, and admin approvals.</li>
+          <li>Prevented concurrent bookings from claiming the last slot with a SQLite write transaction and blocked duplicate reservations with a unique database index.</li>
+          <li>Cached trek listings in Redis and used Celery for background CSV exports, daily trek reminders, and monthly activity reports.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="project-heading">
+          <h3>YAML Multi-Agent AI Orchestration Engine</h3>
+          <div class="links">
+            <a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine" aria-label="YAML orchestration engine on GitHub">GitHub</a>
+          </div>
+        </div>
+        <p class="stack">Python, YAML, Gemini, OpenAI, ChromaDB, Model Context Protocol</p>
+        <ul>
+          <li>Worked on a prototype that runs sequential, parallel, and hierarchical LLM workflows from YAML definitions.</li>
+          <li>Used a central controller to pass agent outputs between steps, route tool calls, and store workflow context in ChromaDB for retrieval across runs.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="project-heading">
+          <h3>DevForge Recovery Console</h3>
+          <div class="links">
+            <a href="https://github.com/viveksarathe/devforge-key-identity-guard" aria-label="DevForge Recovery Console on GitHub">GitHub</a>
+          </div>
+        </div>
+        <p class="stack">Python | DevForge Track 4 hackathon</p>
+        <ul>
+          <li>Co-built a test-driven recovery demo that interrupts key rotation before and after commit, then checks which version survives restart and whether revoked devices stay blocked.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Technical Skills</h2>
+      <p><strong>Languages:</strong> JavaScript, Python, Java, C++, SQL | <strong>Frontend:</strong> React, Vue.js, HTML, CSS</p>
+      <p><strong>Backend &amp; data:</strong> Node.js, Express, Flask, Spring Boot, REST APIs, MongoDB, SQLite, Redis, Celery</p>
+      <p><strong>Tools &amp; ML:</strong> Git, Vercel, Render, NumPy, pandas, scikit-learn</p>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <p><strong>IIT Madras</strong> | Bachelor's in Data Science and Applications | Expected 2029</p>
+    </section>
+
+    <section aria-labelledby="competitive-programming">
+      <h2 id="competitive-programming">Competitive Programming</h2>
+      <p><strong>Codeforces Pupil (1230 reported rating)</strong> · 600+ coding problems solved</p>
+      <p>Top 20, Algoftech team programming contest · Volunteer, ReTrack offline CP contest</p>
+    </section>
+  </main>
+</body>
+</html>
